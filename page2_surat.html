@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenangan Kita ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Chewy&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:linear-gradient(180deg,#ffdcec 0%,#fff7fb 55%,#ffe8f2 100%);
+  color:#65404f;
+  font-family:'Fredoka',sans-serif;
+}
+.float{
+  position:fixed;
+  bottom:-70px;
+  pointer-events:none;
+  z-index:0;
+  opacity:.7;
+  animation:floatUp linear forwards;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  10%{opacity:.75}
+  50%{transform:translateY(-50vh) translateX(25px) rotate(12deg)}
+  100%{transform:translateY(-120vh) translateX(-20px) rotate(-15deg);opacity:0}
+}
+.hero{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:42px 20px 5px;
+}
+.hero h1{
+  margin:0;
+  font-family:'Chewy',cursive;
+  font-size:clamp(40px,7vw,68px);
+  color:#ff5b99;
+  text-shadow:0 4px 0 #fff;
+}
+.hero p{
+  margin:8px 0 0;
+  color:#9b637c;
+}
+
+.gallery{
+  position:relative;
+  z-index:2;
+  width:min(1050px,96vw);
+  height:760px;
+  margin:auto;
+}
+.heart-line{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.heart-line path{
+  fill:none;
+  stroke:#f47eaf;
+  stroke-width:5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:2600;
+  stroke-dashoffset:2600;
+  filter:drop-shadow(0 3px 3px rgba(220,80,135,.18));
+  animation:drawHeart 12s ease forwards;
+}
+@keyframes drawHeart{to{stroke-dashoffset:0}}
+
+.photo{
+  position:absolute;
+  width:150px;
+  padding:9px 9px 13px;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 12px 28px rgba(100,45,72,.18);
+  opacity:0;
+  transform:translateY(-120px) rotate(-8deg) scale(.85);
+  animation:photoDrop 1.5s cubic-bezier(.2,.9,.3,1.2) forwards;
+}
+.photo::before{
+  content:"";
+  position:absolute;
+  top:-14px;
+  left:50%;
+  width:27px;
+  height:27px;
+  transform:translateX(-50%);
+  background:#ffd1e3;
+  border-radius:50%;
+  box-shadow:0 2px 5px rgba(0,0,0,.12);
+}
+.photo img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  display:block;
+  border-radius:9px;
+}
+.photo span{
+  display:block;
+  text-align:center;
+  margin-top:7px;
+  font-family:'Caveat',cursive;
+  font-size:20px;
+  color:#d65d8d;
+}
+@keyframes photoDrop{
+  0%{opacity:0;transform:translateY(-120px) rotate(-8deg) scale(.85)}
+  75%{opacity:1;transform:translateY(8px) rotate(3deg) scale(1.03)}
+  100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+}
+
+.sparkle{
+  position:absolute;
+  opacity:0;
+  animation:spark 1.7s ease-in-out infinite;
+}
+@keyframes spark{
+  0%,100%{opacity:.15;transform:scale(.7)}
+  50%{opacity:1;transform:scale(1.3) rotate(20deg)}
+}
+
+.mail-section{
+  position:relative;
+  z-index:5;
+  min-height:500px;
+  text-align:center;
+  padding:10px 20px 90px;
+}
+.mail-title{
+  font-family:'Chewy',cursive;
+  font-size:34px;
+  color:#ff639d;
+}
+.mailbox{
+  position:relative;
+  width:150px;
+  height:115px;
+  margin:18px auto 0;
+  cursor:pointer;
+  transition:.35s;
+  filter:drop-shadow(0 10px 12px rgba(108,47,77,.18));
+}
+.mailbox:hover{transform:translateY(-6px) scale(1.05)}
+.mail-body{
+  position:absolute;
+  bottom:0;
+  width:150px;
+  height:88px;
+  border-radius:12px 12px 20px 20px;
+  background:linear-gradient(145deg,#ffb5d1,#ff77ab);
+  border:4px solid #fff;
+}
+.mail-flag{
+  position:absolute;
+  right:-14px;
+  top:5px;
+  width:10px;
+  height:65px;
+  border-radius:8px;
+  background:#e85b91;
+}
+.mail-flag:before{
+  content:"";
+  position:absolute;
+  top:0;
+  right:-2px;
+  width:38px;
+  height:24px;
+  border-radius:4px 10px 10px 4px;
+  background:#ff8eb8;
+}
+.mail-heart{
+  position:absolute;
+  left:50%;
+  top:39px;
+  transform:translateX(-50%);
+  font-size:38px;
+}
+.mail-ribbon{
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:35px;
+}
+.hint{
+  margin:14px 0 0;
+  color:#a26780;
+  font-size:14px;
+}
+
+.letter-wrap{
+  display:none;
+  width:min(850px,92vw);
+  margin:38px auto 0;
+  animation:letterIn .9s ease both;
+}
+@keyframes letterIn{
+  from{opacity:0;transform:translateY(35px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.letter{
+  position:relative;
+  padding:48px clamp(22px,6vw,70px) 58px;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(255,192,210,.22),transparent 18%),
+    radial-gradient(circle at 85% 80%,rgba(255,192,210,.18),transparent 18%),
+    #fffaf0;
+  border:2px solid #f2c98f;
+  border-radius:8px 18px 10px 16px;
+  box-shadow:0 18px 45px rgba(94,48,61,.18);
+  text-align:left;
+}
+.letter:before{
+  content:"🌸";
+  position:absolute;
+  top:14px;
+  left:18px;
+  font-size:27px;
+}
+.letter:after{
+  content:"🌸";
+  position:absolute;
+  right:18px;
+  bottom:13px;
+  font-size:27px;
+}
+.tape{
+  position:absolute;
+  top:-1px;
+  left:50%;
+  transform:translateX(-50%) rotate(-2deg);
+  width:110px;
+  height:32px;
+  background:rgba(255,188,211,.7);
+}
+.letter h2{
+  margin:5px 0 25px;
+  text-align:center;
+  font-family:'Caveat',cursive;
+  font-size:40px;
+  color:#d85b8e;
+}
+#letterText{
+  font-family:'Caveat',cursive;
+  font-size:clamp(23px,3vw,30px);
+  line-height:1.55;
+  color:#684451;
+}
+.paragraph{margin:0 0 24px}
+.word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(7px);
+  animation:wordIn .35s ease forwards;
+  margin-right:.24em;
+}
+@keyframes wordIn{
+  to{opacity:1;transform:translateY(0)}
+}
+.signature{
+  margin-top:28px;
+  text-align:right;
+  font-family:'Caveat',cursive;
+  font-size:28px;
+  color:#d85b8e;
+  opacity:0;
+}
+.signature.show{animation:fade .8s forwards}
+@keyframes fade{to{opacity:1}}
+
+.next{
+  display:none;
+  margin:28px auto 0;
+  border:0;
+  border-radius:30px;
+  padding:13px 27px;
+  background:#ff6ba4;
+  color:white;
+  font-family:'Fredoka',sans-serif;
+  font-size:17px;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(255,91,153,.25);
+}
+.next:hover{transform:scale(1.05)}
+
+@media(max-width:700px){
+  .gallery{height:610px}
+  .photo{width:112px;padding:7px 7px 10px}
+  .photo img{height:105px}
+  .photo span{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="floating"></div>
+
+<section class="hero">
+  <h1>❤️ Kenangan Kita ❤️</h1>
+  <p>Beberapa cerita yang pernah kita lewati bersama...</p>
+</section>
+
+<section class="gallery">
+  <svg class="heart-line" viewBox="0 0 1000 760" preserveAspectRatio="none">
+    <path d="M500 155
+      C420 45 160 70 170 255
+      C180 385 355 425 500 620
+      C645 425 820 385 830 255
+      C840 70 580 45 500 155"/>
+  </svg>
+
+  <!-- FOTO: taruh foto1.jpg sampai foto6.jpg di folder yang sama -->
+  <div class="photo" style="left:42%;top:75px;animation-delay:1.5s">
+    <img src="kenangan 1.jpeg" alt="Kenangan 1"><span>Kenangan 1 ❤️</span>
+  </div>
+  <div class="photo" style="left:14%;top:215px;animation-delay:3.5s">
+    <img src="kenangan 2.jpeg" alt="Kenangan 2"><span>Kenangan 2 🌸</span>
+  </div>
+  <div class="photo" style="left:70%;top:215px;animation-delay:5.5s">
+    <img src="kenangan 3.jpeg" alt="Kenangan 3"><span>Kenangan 3 ✨</span>
+  </div>
+  <div class="photo" style="left:26%;top:390px;animation-delay:7.5s">
+    <img src="kenangan 4.jpeg" alt="Kenangan 4"><span>Kenangan 4 🦋</span>
+  </div>
+  <div class="photo" style="left:61%;top:390px;animation-delay:9.5s">
+    <img src="kenangan 5.jpeg" alt="Kenangan 5"><span>Kenangan 5 💕</span>
+  </div>
+  <div class="photo" style="left:42%;top:565px;animation-delay:11.5s">
+    <img src="kenangan 6.jpeg" alt="Kenangan 6"><span>Kenangan 6 🌷</span>
+  </div>
+
+  <div class="sparkle" style="left:35%;top:120px">✨</div>
+  <div class="sparkle" style="left:63%;top:160px;animation-delay:.5s">✦</div>
+  <div class="sparkle" style="left:18%;top:350px;animation-delay:1s">✨</div>
+  <div class="sparkle" style="left:78%;top:350px;animation-delay:1.4s">✦</div>
+</section>
+
+<section class="mail-section">
+  <div class="mail-title">Ada sesuatu buat kamu... 💌</div>
+
+  <div class="mailbox" id="mailbox" title="Klik kotak surat">
+    <div class="mail-ribbon">🎀</div>
+    <div class="mail-body"></div>
+    <div class="mail-flag"></div>
+    <div class="mail-heart">💌</div>
+  </div>
+
+  <div class="hint">Klik kotak suratnya yaa...</div>
+
+  <div class="letter-wrap" id="letterWrap">
+    <div class="letter">
+      <div class="tape"></div>
+      <h2>Untuk Kamu 🌷</h2>
+      <div id="letterText"></div>
+      <div class="signature" id="signature">— Dari seseorang yang pernah mengenalmu ❤️</div>
+    </div>
+    <button class="next" id="nextButton">🌸 Lanjut</button>
+  </div>
+</section>
+
+<script>
+const floating=document.getElementById("floating");
+const emojis=["💖","💕","🌸","☁️","🧸","🍭","🎀","🦋","✨","🌷","⭐","🍓"];
+
+for(let i=0;i<45;i++){
+  const item=document.createElement("div");
+  item.className="float";
+  item.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  item.style.left=Math.random()*100+"vw";
+  item.style.fontSize=(18+Math.random()*25)+"px";
+  item.style.animationDuration=(8+Math.random()*9)+"s";
+  item.style.animationDelay=(Math.random()*10)+"s";
+  floating.appendChild(item);
+}
+
+/* KALIMAT LU - TIDAK DIUBAH */
+const paragraphs=[
+  "HAIIIIIII CEWEKKUU YANGG SELALUU CANTIKK, IMUTT, DANN GEMESHINNNN, selamatt ulang tahunn sayangku cintakuu.",
+  "Bertambah umurmu hari ini yaahh. Sudah berapa umur kamu sekarang yahh? 17 tahun yahh, bertambah umurmu bertambah juga kesadaran tentang dirimu.",
+  "Jadikan hari kelahiranmu sebagai hari untuk merenungi apa yang akan kamu tempuh untuk masa depan, masalah masa lalu biarlah berlalu tanpa menjadi beban.",
+  "Aku akan selalu ada di sini menunggumu setiap waktu, banyak kenangan yang hadir di sela-sela waktu kita berdua.",
+  "Jadilah perempuan yang selalu ceria ya sayang, selalu bisa membuatku merasa aman ketika bersamamu.",
+  "Namamu akan selalu ada di setiap doaku.",
+  "Selamat ulang tahun Dzikro Aulia Ramadhani, kudoakan umur kamu panjang, berhasil meraih semua mimpi, bisa membanggakan orang tua, dan selalu bersama diriku selalu."
+];
+document.getElementById("mailbox").addEventListener("click",function(){
+  const wrap=document.getElementById("letterWrap");
+  wrap.style.display="block";
+  this.style.pointerEvents="none";
+  this.style.opacity=".55";
+  setTimeout(startLetter,700);
+});
+
+function startLetter(){
+  const container=document.getElementById("letterText");
+  container.innerHTML="";
+
+  let wordIndex=0;
+
+  paragraphs.forEach(paragraph=>{
+    const p=document.createElement("p");
+    p.className="paragraph";
+
+    paragraph.split(/\s+/).forEach(word=>{
+      const span=document.createElement("span");
+      span.className="word";
+      span.textContent=word;
+      span.style.animationDelay=(wordIndex*320)+"ms";
+      p.appendChild(span);
+      wordIndex++;
+    });
+
+    container.appendChild(p);
+
+    /* jeda ekstra antar paragraf */
+    wordIndex+=3;
+  });
+
+  const totalTime=wordIndex*320+900;
+
+  setTimeout(()=>{
+    document.getElementById("signature").classList.add("show");
+    document.getElementById("nextButton").style.display="block";
+  },totalTime);
+}
+
+document.getElementById("nextButton").addEventListener("click",()=>{
+    window.location.href = "page3_24photos.html";
+});
+
+</script>
+
+</body>
+</html>
+ 

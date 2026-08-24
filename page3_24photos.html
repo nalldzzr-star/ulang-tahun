@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>(500) DAYS WITH A CUTE GIRL</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f7f4ee}
+body{min-height:100vh;overflow-x:hidden;font-family:Arial,sans-serif}
+.page{min-height:100vh;padding:45px 4vw 80px;background:#f7f4ee}
+.intro{text-align:center;margin-bottom:35px;opacity:0;animation:introIn 1s ease forwards}
+.intro-small{font-family:Georgia,serif;font-size:11px;letter-spacing:5px;color:#777;text-transform:uppercase}
+.intro h1{margin:12px 0 5px;font-family:Georgia,serif;font-size:clamp(28px,5vw,55px);font-weight:400;letter-spacing:2px;color:#403c38}
+.intro p{margin:0;color:#777;font-size:16px}
+.collage-wrap{position:relative;width:min(100%,1050px);margin:0 auto}
+.collage{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:105px;gap:3px;width:100%}
+.photo{position:relative;overflow:hidden;background:#e8e3d9;opacity:0;transform:scale(.88);filter:saturate(.78) contrast(.96);animation:photoIn .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--delay)}
+.photo img{width:100%;height:100%;display:block;object-fit:cover}
+.photo:nth-child(5n+1){grid-column:span 2;grid-row:span 3}
+.photo:nth-child(5n+2){grid-column:span 2;grid-row:span 2}
+.photo:nth-child(5n+3){grid-column:span 3;grid-row:span 2}
+.photo:nth-child(5n+4){grid-column:span 2;grid-row:span 3}
+.photo:nth-child(5n+5){grid-column:span 3;grid-row:span 2}
+.photo:nth-child(7n+1){grid-column:span 3}
+.photo:nth-child(11n+2){grid-row:span 3}
+.photo:nth-child(13n+4){grid-column:span 2;grid-row:span 2}
+.photo-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#e8e3d9;border:1px dashed #aaa;color:#8b8478;font-family:Georgia,serif;font-size:11px;letter-spacing:2px}
+.photo-placeholder span{opacity:.8}
+.movie-title{position:absolute;z-index:50;left:50%;top:50%;width:96%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.movie-title .days{display:block;font-family:Georgia,serif;font-size:clamp(55px,10vw,125px);line-height:.82;font-weight:400;letter-spacing:-5px;color:#f4df7a;text-shadow:2px 3px 0 rgba(73,57,29,.55),0 0 15px rgba(255,239,140,.25)}
+.movie-title .with{display:block;margin-top:4px;font-family:Georgia,serif;font-size:clamp(18px,3vw,38px);font-weight:400;letter-spacing:5px;color:#fff4b0;text-shadow:2px 2px 0 rgba(73,57,29,.6)}
+.movie-title .girl{display:block;font-family:Georgia,serif;font-size:clamp(40px,7vw,85px);line-height:.95;font-weight:400;letter-spacing:-2px;color:#f7e890;text-shadow:2px 3px 0 rgba(73,57,29,.6)}
+.title-shadow{position:absolute;z-index:40;left:50%;top:50%;width:92%;height:210px;transform:translate(-50%,-50%);background:rgba(0,0,0,.08);filter:blur(16px);pointer-events:none}
+.final-note{text-align:center;margin:55px auto 0;color:#666;opacity:0;animation:fadeUp 1s ease forwards;animation-delay:5s}
+.final-note .line{width:70px;height:1px;background:#aaa;margin:0 auto 18px}
+.final-note p{font-family:Georgia,serif;font-size:clamp(16px,2vw,22px);margin:0}
+.back{display:inline-block;margin-top:22px;padding:10px 22px;border:1px solid #aaa;border-radius:30px;text-decoration:none;color:#555;font-size:16px}
+@keyframes photoIn{0%{opacity:0;transform:scale(.88)}70%{opacity:1;transform:scale(1.025)}100%{opacity:1;transform:scale(1)}}
+@keyframes introIn{to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+.page{padding:28px 8px 60px}.intro{margin-bottom:22px}.intro-small{font-size:8px;letter-spacing:3px}.intro p{font-size:13px}
+.collage{grid-template-columns:repeat(6,1fr);grid-auto-rows:70px;gap:2px}
+.photo:nth-child(5n+1),.photo:nth-child(5n+4){grid-column:span 2;grid-row:span 3}
+.photo:nth-child(5n+2),.photo:nth-child(5n+3),.photo:nth-child(5n+5){grid-column:span 2;grid-row:span 2}
+.movie-title .days{letter-spacing:-3px}.movie-title .with{letter-spacing:2px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="intro">
+<div class="intro-small">A COLLECTION OF LITTLE MEMORIES</div>
+<h1>Somewhere in our story</h1>
+<p>one photo at a time...</p>
+</div>
+<div class="collage-wrap">
+<div class="title-shadow"></div>
+<div class="movie-title">
+<span class="days">(600) DAYS</span>
+<span class="with">WITH A</span>
+<span class="girl">CUTE GIRL</span>
+</div>
+<div id="collage" class="collage"></div>
+</div>
+<div class="final-note">
+<div class="line"></div>
+<p>pap dari kamu adalah semangatku, jangan bosen bosen kasih pap yaww. ♡</p>
+<a class="back" href="page2_surat.html">← Kembali</a>
+</div>
+</div>
+
+<script>
+const totalPhotos = 24;
+const collage = document.getElementById("collage");
+
+for(let i=1;i<=totalPhotos;i++){
+    const number=String(i).padStart(2,"0");
+    const photo=document.createElement("div");
+    photo.className="photo";
+    photo.style.setProperty("--delay",((i-1)*0.18)+"s");
+
+    photo.innerHTML=`
+        <div class="photo-placeholder"><span>FOTO ${number}</span></div>
+        <img src="pap/${number}.jpg" alt="Kenangan ${number}" loading="lazy">
+    `;
+
+    const img=photo.querySelector("img");
+    const placeholder=photo.querySelector(".photo-placeholder");
+
+    img.addEventListener("load",()=>{placeholder.style.display="none"});
+    img.addEventListener("error",()=>{img.style.display="none"});
+
+    collage.appendChild(photo);
+}
+</script>
+</body>
+</html>

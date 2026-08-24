@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Cewek Imutt</title>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;overflow:hidden;background:linear-gradient(#ffd6ea,#fff);font-family:Fredoka,sans-serif}
+.float,.love{position:absolute;user-select:none;animation:float 8s linear infinite;opacity:.9}
+@keyframes float{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-120vh) rotate(360deg)}}
+#wrap{position:relative;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+h1{font-family:Chewy,cursive;font-size:56px;color:#ff4f93;text-shadow:2px 2px #fff;text-align:center;opacity:0;transform:scale(.6);animation:show 1s ease forwards 2.8s}
+@keyframes show{to{opacity:1;transform:scale(1)}}
+.frame{margin-top:20px;width:260px;height:320px;background:#fff;padding:12px;border-radius:28px;border:8px solid #ff8fbd;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;animation:fade 1s forwards 4s;position:relative}
+.frame:before{content:"🎀";position:absolute;top:-25px;left:50%;transform:translateX(-50%);font-size:42px}
+.frame img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+@keyframes fade{to{opacity:1}}
+#next{margin-top:24px;padding:14px 30px;border:none;border-radius:40px;background:#ff5fa2;color:#fff;font-size:22px;font-weight:bold;cursor:pointer;opacity:0;animation:fade 1s forwards 5s}
+#next:hover{transform:scale(1.08)}
+</style></head>
+<body>
+
+<audio id="bgMusic" loop autoplay>
+    <source src="Alex_Crichton_-_Merry_Christmas_i_miss_you_(mp3.pm).mp3" type="audio/mpeg">
+</audio>
+
+<div id="wrap">
+<h1>🎂 HAPPY BIRTHDAY<br>CEWEK IMUTT 💖</h1>
+</h1>
+<div class="frame"><img src="Page 1.jpeg" alt="Foto"></div>
+<button id="next">💌 Lanjut ➜</button>
+</div> 
+<script>
+const emojis=["💖","💕","🧸","🍭","☁️","🌸","🎀","⭐","🦋","🐰","✨"];
+for(let i=0;i<70;i++){
+ let e=document.createElement("div");
+ e.className="float";
+ e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+ e.style.left=Math.random()*100+"vw";
+ e.style.fontSize=(20+Math.random()*30)+"px";
+ e.style.animationDuration=(6+Math.random()*8)+"s";
+ e.style.animationDelay=(Math.random()*4)+"s";
+ document.body.appendChild(e);
+}
+for(let i=0;i<120;i++){
+ setTimeout(()=>{
+ let l=document.createElement("div");
+ l.className="love";
+ l.innerHTML=["💖","💕","❤️"][Math.floor(Math.random()*3)];
+ l.style.left=Math.random()*100+"vw";
+ l.style.fontSize=(18+Math.random()*35)+"px";
+ l.style.animationDuration=(4+Math.random()*5)+"s";
+ document.body.appendChild(l);
+ setTimeout(()=>l.remove(),9000);
+ },i*60);
+}
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", () => {
+    music.play().catch(() => {});
+}, { once: true });
+
+document.getElementById("next").onclick = () => {
+    const music = document.getElementById("bgMusic");
+
+    music.play().catch(() => {});
+
+    const page2 = document.createElement("iframe");
+
+    page2.src = "page2_surat.html";
+    page2.style.position = "fixed";
+    page2.style.top = "0";
+    page2.style.left = "0";
+    page2.style.width = "100%";
+    page2.style.height = "100%";
+    page2.style.border = "none";
+    page2.style.zIndex = "9999";
+    page2.style.background = "white";
+
+    document.body.appendChild(page2);
+}; 
+</script></body></html>
